@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xenolith: alien planet survival prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#d8fff3;--dim:#82aaa2;--glass:rgba(6,16,22,.58);--line:rgba(140,255,225,.28);--cy:#5ff5d0;--pk:#ff5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#04080c;color:var(--ink);font:500 15px/1.45 'Exo 2',system-ui,sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0}
+.g{position:fixed;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px)}
+#top{left:12px;top:calc(12px + env(safe-area-inset-top,0px))}#inv{right:12px;top:calc(12px + env(safe-area-inset-top,0px));text-align:right}
+#vit{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:210px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0;color:var(--dim)}.bar i{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}.bar b{display:block;height:100%;width:100%;background:var(--cy)}
+#hp b{background:var(--pk)}#th b{background:#6ab8ff}#hu b{background:#ffc15f}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--cy);opacity:.8}
+#prompt{position:fixed;left:50%;top:58%;transform:translateX(-50%);text-align:center;text-shadow:0 0 8px #000}
+#sc{position:fixed;left:50%;top:64%;width:140px;margin-left:-70px;height:4px;background:rgba(255,255,255,.12);display:none}#sc b{display:block;height:100%;width:0;background:var(--cy)}
+#toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);opacity:0;transition:opacity .4s;text-align:center;max-width:min(520px,90vw)}
+#db{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 24px));max-height:60vh;overflow:auto;display:none}
+#db h3{margin:0 0 4px;font-weight:700}#db p{margin:2px 0 8px;color:var(--dim);font-size:13px}#db strong{color:var(--cy)}
+#cr{left:12px;top:100px;width:min(360px,calc(100vw - 24px));display:none}#cr button{display:block;width:100%;margin:6px 0 0;text-align:left;font-size:14px;padding:8px 10px}#cr button:disabled{opacity:.45;cursor:default}
+#hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(255,40,100,.75);opacity:0}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 70%,rgba(20,70,70,.7),#03070b 70%);z-index:5}
+#start div{max-width:560px;padding:24px}h1{font-size:clamp(40px,9vw,84px);font-weight:300;letter-spacing:.14em;margin:0 0 6px}
+#start p{color:var(--dim);margin:6px 0}kbd{background:rgba(255,255,255,.1);border-radius:4px;padding:0 6px;color:var(--ink)}
+button{margin-top:16px;font:700 16px 'Exo 2',sans-serif;color:#04201b;background:var(--cy);border:0;border-radius:8px;padding:12px 22px;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style></head><body>
+<div id="hurt"></div><div id="cross"></div><div id="prompt"></div><div id="sc"><b></b></div>
+<div class="g" id="top"></div><div class="g" id="inv"></div>
+<div class="g" id="vit"><div class="bar" id="hp">Health<i><b></b></i></div><div class="bar" id="hu">Hunger<i><b></b></i></div><div class="bar" id="th">Thirst<i><b></b></i></div></div>
+<div class="g" id="cr"></div><div class="g" id="toast"></div><div class="g" id="db"></div>
+<div id="start"><div>
+<h1>XENOLITH</h1>
+<p>You crashed on a world that grows toward its own light. Scan what you find, stay fed, and follow the signal.</p>
+<p><kbd>WASD</kbd> move &nbsp;<kbd>Shift</kbd> sprint &nbsp;<kbd>Space</kbd> jump &nbsp;<kbd>Mouse</kbd> look</p>
+<p>Hold <kbd>E</kbd> scan &nbsp;<kbd>F</kbd> gather / drink &nbsp;<kbd>1</kbd> eat &nbsp;<kbd>C</kbd> crouch &nbsp;<kbd>B</kbd> fabricator &nbsp;<kbd>Tab</kbd> database</p><p><kbd>Z</kbd> sleep, <kbd>X</kbd> store (at a habitat) &nbsp;<kbd>R</kbd> rover &nbsp;<kbd>G</kbd> cinematic rendering on/off &nbsp;Progress autosaves.</p>
+<button id="go">New game</button> <button id="cont" style="display:none">Continue</button>
+<p style="font-size:13px">Desktop recommended. If the cursor does not lock, drag to look.</p></div></div>
+<script type="module" src="main.js"></script>
+</body></html>
